@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZarStore Official</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0ea5e9,#e0f7ff);
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* NAV */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  padding: 12px;
+  font-weight: bold;
+}
+
+/* PAGE */
+.page {
+  display: none;
+  padding: 80px 20px;
+  text-align: center;
+  animation: fade 0.8s ease;
+}
+
+.active {
+  display: block;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  display: inline-block;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 80%;
+  margin-top: 10px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: none;
+  background: #06b6d4;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #0891b2;
+}
+
+/* LOADING */
+.loading {
+  margin-top: 20px;
+  display: none;
+}
+
+/* PRODUCT */
+.product {
+  background: white;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+  width: 220px;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,255,255,0.4);
+}
+
+.price {
+  color: #06b6d4;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* BUY BUTTON */
+.buy {
+  background: #22c55e;
+}
+
+.buy:hover {
+  background: #16a34a;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="nav">ZarStore Official</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>ZarStore Official</h1>
+
+  <div class="card">
+    <p>Masukkan Username</p>
+    <input type="text" id="user">
+
+    <br>
+
+    <button onclick="start()">Generate & Continue</button>
+
+    <div class="loading" id="loading">⏳ Processing...</div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Produk Kami 🔥</h1>
+
+  <div class="product">
+    <h3>Custom Skin Basic</h3>
+    <p class="price">Rp5.000</p>
+    <button class="buy" onclick="buy1()">Beli</button>
+  </div>
+
+  <div class="product">
+    <h3>Custom Skin Pro</h3>
+    <p class="price">Rp12.000</p>
+    <button class="buy" onclick="buy2()">Beli</button>
+  </div>
+
+  <div class="product">
+    <h3>Custom Skin Sulit</h3>
+    <p class="price">Rp20.000</p>
+    <button class="buy" onclick="buy3()">Beli</button>
+  </div>
+
+</div>
+
+<script>
+function start() {
+  let user = document.getElementById("user").value;
+
+  if(user === "") {
+    alert("Isi dulu bro!");
+    return;
+  }
+
+  document.getElementById("loading").style.display = "block";
+
+  setTimeout(() => {
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+  }, 1500);
+}
+
+/* WHATSAPP REDIRECT */
+function buy1() {
+  window.open("https://wa.me/+6289699364087?text=bang+zar+mau+order+custom+skin+Besic", "_blank");
+}
+
+function buy2() {
+  window.open("https://wa.me/+6289699364087?text=bang+zar+mau+order+custom+skin+pro", "_blank");
+}
+
+function buy3() {
+  window.open("https://wa.me/+6289699364087?text=bang+zar+mau+order+custom+skin+sulit", "_blank");
+}
+</script>
+
+</body>
+</html>
